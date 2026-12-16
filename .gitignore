@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+nutricare.db
+demo_tokens.json
+.env
+.pytest_cache/

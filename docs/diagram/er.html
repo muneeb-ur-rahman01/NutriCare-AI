@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NutriCare AI — Database ER Diagram</title>
+<style>
+  :root {
+    --ink: #14201a; --ink-2: #46564c; --muted: #7a877f; --line: #dbe3dd; --rel: #55655b;
+    --pk: #9a6b00; --pk-bg: #fdf3d8; --fk: #2b5797; --fk-bg: #e7eefa; --uq: #6b4fa3; --uq-bg: #efeaf8;
+    --identity: #2b5797; --health: #b03a2e; --catalog: #9a6b00; --activity: #1f7a57; --audit: #6b4fa3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 12.5px/1.3 "Segoe UI", Inter, system-ui, sans-serif; }
+  .page { position: relative; width: 2240px; padding: 36px 44px 30px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px; }
+  h1 { margin: 0; font-size: 30px; letter-spacing: -.02em; } h1 b { color: var(--activity); }
+  header p { margin: 4px 0 0; color: var(--ink-2); font-size: 14.5px; }
+  .legend { display: grid; grid-template-columns: repeat(3, auto); gap: 6px 22px; font-size: 12.5px; color: var(--ink-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .sw { width: 13px; height: 13px; border-radius: 3px; display: inline-block; }
+  .legend svg { width: 46px; height: 14px; }
+
+  #canvas { position: relative; }
+  #wires { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: visible; }
+  .top { display: flex; gap: 84px; align-items: flex-start; position: relative; z-index: 1; }
+  .col { display: flex; flex-direction: column; gap: 30px; width: 300px; }
+  .bottom { display: flex; gap: 22px; align-items: flex-start; margin-top: 96px; position: relative; z-index: 1; }
+  .bottom .card { width: 290px; }
+
+  .zone-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 -18px 2px; }
+  .card { background: #fff; border: 1.4px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .card .hd { padding: 7px 11px 6px; color: #fff; display: flex; justify-content: space-between; align-items: baseline; }
+  .card .hd strong { font-size: 14px; letter-spacing: .01em; }
+  .card .hd small { font-size: 11.5px; opacity: .85; }
+  .card.identity .hd { background: var(--identity); } .card.health .hd { background: var(--health); }
+  .card.catalog .hd { background: var(--catalog); } .card.activity .hd { background: var(--activity); }
+  .card.audit .hd { background: var(--audit); }
+  .r { display: grid; grid-template-columns: 30px 1fr auto; gap: 6px; align-items: center; padding: 0 10px; height: 20px; border-top: 1px solid #eef2ef; }
+  .r .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .r .n em { font-style: normal; color: var(--muted); font-size: 11px; }
+  .r .t { color: var(--muted); font: 11px Consolas, "Cascadia Code", monospace; }
+  .r.pk .n { font-weight: 700; }
+  .b { font-size: 9.5px; font-weight: 800; border-radius: 4px; padding: 1px 0; text-align: center; letter-spacing: .02em; }
+  .b.pk { background: var(--pk-bg); color: var(--pk); } .b.fk { background: var(--fk-bg); color: var(--fk); } .b.uq { background: var(--uq-bg); color: var(--uq); }
+  .b.lg { background: #f1f3f2; color: var(--muted); }
+  .card .ft { padding: 5px 10px 6px; border-top: 1px solid #eef2ef; background: #f8faf9; color: var(--ink-2); font-size: 11px; }
+
+  .notes { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--ink-2); font-size: 12.5px; }
+  .notes strong { color: var(--ink); display: block; margin-bottom: 3px; font-size: 13px; }
+  .wl { font: 600 11px "Segoe UI", sans-serif; fill: var(--ink-2); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>NutriCare <b>AI</b> — Database ER Diagram</h1>
+      <p>19 tables generated from <code>nutricare/models.py</code> (SQLAlchemy 2). SQLite in development, PostgreSQL in production.</p>
+    </div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--identity)"></i>Identity &amp; access</span>
+      <span><i class="sw" style="background:var(--health)"></i>Profile &amp; health context</span>
+      <span><i class="sw" style="background:var(--activity)"></i>Plans, logs &amp; progress</span>
+      <span><i class="sw" style="background:var(--catalog)"></i>Curated catalog</span>
+      <span><i class="sw" style="background:var(--audit)"></i>Safety &amp; audit</span>
+      <span><b class="b pk" style="padding:1px 5px">PK</b><b class="b fk" style="padding:1px 5px">FK</b><b class="b uq" style="padding:1px 5px">UQ</b><b class="b lg" style="padding:1px 5px">REF</b>&nbsp;REF = logical, not enforced</span>
+      <span><svg viewBox="0 0 46 14"><path d="M2 7h40M6 2v10M36 7l8-5M36 7l8 5M36 7h8" stroke="#55655b" stroke-width="1.6" fill="none"/></svg>one-to-many (FK)</span>
+      <span><svg viewBox="0 0 46 14"><path d="M2 7h40M6 2v10M40 2v10" stroke="#55655b" stroke-width="1.6" fill="none"/></svg>one-to-one (FK)</span>
+      <span><svg viewBox="0 0 46 14"><path d="M2 7h40" stroke="#55655b" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/><path d="M36 7l8-5M36 7l8 5" stroke="#55655b" stroke-width="1.6" fill="none"/></svg>logical reference</span>
+    </div>
+  </header>
+
+  <div id="canvas">
+    <svg id="wires"></svg>
+    <div class="top">
+      <div class="col" data-zone="Identity &amp; access" data-color="var(--identity)" data-tables="tenants auth_sessions consents care_team_links"></div>
+      <div class="col" data-tables="users" style="padding-top:150px"></div>
+      <div class="col" data-zone="Profile &amp; health context" data-color="var(--health)" data-tables="profiles allergies health_conditions"></div>
+      <div class="col" data-tables="care_constraints" style="padding-top:28px"></div>
+      <div class="col" style="width:120px"></div>
+      <div class="col" data-zone="Curated catalog" data-color="var(--catalog)" data-tables="food_items recipes catalog_revisions"></div>
+    </div>
+    <div class="bottom" data-tables="meal_plans log_entries meal_feedback reminders progress_exports safety_events audit_log"></div>
+  </div>
+
+  <div class="notes">
+    <div><strong>Deletion &amp; privacy</strong>Every foreign key to <code>users.id</code> is <code>ON DELETE CASCADE</code>, so deleting an account removes its sessions, consents, profile, health data, plans, logs, reminders, exports, safety events and care-team links. Health context, logs and profile are separate tables so consent and retention apply to each independently.</div>
+    <div><strong>Logical references (REF)</strong>Audit, catalog provenance and reviewer columns store IDs without an enforced foreign key. Audit rows and catalog history therefore survive user deletion. JSON columns hold lists such as recipe ingredients (<code>food_items.id</code>) and export recipients (<code>users.id</code>).</div>
+    <div><strong>Versioning</strong><code>care_constraints</code> are versioned (<code>version</code>, <code>supersedes</code>) with review status. Every catalog edit bumps <code>version</code> and writes a snapshot to <code>catalog_revisions</code>. Meal plans record the catalog, planner and prompt versions used.</div>
+  </div>
+</div>
+
+<script src="er-data.js"></script>
+<script>
+const ZONE = {
+  tenants: "identity", users: "identity", auth_sessions: "identity", consents: "identity", care_team_links: "identity",
+  profiles: "health", allergies: "health", health_conditions: "health", care_constraints: "health",
+  food_items: "catalog", recipes: "catalog", catalog_revisions: "catalog",
+  meal_plans: "activity", log_entries: "activity", meal_feedback: "activity", reminders: "activity", progress_exports: "activity",
+  safety_events: "audit", audit_log: "audit",
+};
+// Columns that hold an ID without an enforced FK.
+const REFS = {
+  "care_constraints.created_by": "users", "care_constraints.reviewed_by": "users", "care_constraints.supersedes": "care_constraints",
+  "meal_plans.created_by": "users", "meal_feedback.recipe_id": "recipes", "log_entries.plan_id": "meal_plans",
+  "safety_events.resolved_by": "users", "audit_log.tenant_id": "tenants", "audit_log.actor_id": "users", "audit_log.subject_user_id": "users",
+  "food_items.updated_by": "users", "recipes.updated_by": "users", "recipes.ingredients": "food_items[]",
+  "catalog_revisions.entity_id": "food_items | recipes", "catalog_revisions.changed_by": "users", "progress_exports.shared_with": "users[]",
+};
+
+function card(name) {
+  const t = ER[name];
+  const el = document.createElement("div");
+  el.className = `card ${ZONE[name]}`;
+  el.id = `t-${name}`;
+  el.innerHTML = `<div class="hd"><strong>${name}</strong><small>${t.class}</small></div>` + t.columns.map((c) => {
+    const ref = REFS[`${name}.${c.name}`];
+    const badge = c.pk ? '<b class="b pk">PK</b>' : c.fk.length ? '<b class="b fk">FK</b>' : ref ? '<b class="b lg">REF</b>' : c.unique ? '<b class="b uq">UQ</b>' : "<span></span>";
+    const target = c.fk.length ? ` <em>→ ${c.fk[0].table}</em>` : ref ? ` <em>→ ${ref}</em>` : c.unique && !c.pk ? " <em>unique</em>" : "";
+    return `<div class="r ${c.pk ? "pk" : ""}" data-col="${c.name}">${badge}<span class="n">${c.name}${c.nullable ? '<em>?</em>' : ""}${target}</span><span class="t">${c.type}</span></div>`;
+  }).join("") + (t.unique.length ? `<div class="ft">UNIQUE (${t.unique.map((u) => u.join(", ")).join("), (")})</div>` : "");
+  return el;
+}
+
+document.querySelectorAll("[data-tables]").forEach((col) => {
+  if (col.dataset.zone) {
+    const lbl = document.createElement("div");
+    lbl.className = "zone-label"; lbl.style.color = col.dataset.color; lbl.innerHTML = col.dataset.zone;
+    col.appendChild(lbl);
+  }
+  col.dataset.tables.split(" ").forEach((n) => col.appendChild(card(n)));
+});
+const zl = document.createElement("div");
+zl.className = "zone-label"; zl.style.cssText = "position:absolute;margin:0;color:var(--activity)"; zl.textContent = "Activity, safety & audit";
+document.querySelector(".bottom").prepend(zl);
+zl.style.top = "-22px";
+
+/* ------------------------------------------------------------ wiring */
+const canvas = document.getElementById("canvas");
+const svg = document.getElementById("wires");
+const C = canvas.getBoundingClientRect();
+svg.setAttribute("width", C.width); svg.setAttribute("height", C.height);
+const box = (n) => { const r = document.getElementById(`t-${n}`).getBoundingClientRect(); return { l: r.left - C.left, r: r.right - C.left, t: r.top - C.top, b: r.bottom - C.top, cx: (r.left + r.right) / 2 - C.left }; };
+const rowY = (n, col) => { const r = document.querySelector(`#t-${n} [data-col="${col}"]`).getBoundingClientRect(); return (r.top + r.bottom) / 2 - C.top; };
+const NS = "http://www.w3.org/2000/svg";
+function path(d, dashed) {
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", "#55655b"); p.setAttribute("stroke-width", "1.6");
+  if (dashed) p.setAttribute("stroke-dasharray", "6 4");
+  svg.appendChild(p);
+}
+function label(x, y, text, anchor = "start") {
+  const t = document.createElementNS(NS, "text");
+  t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("class", "wl"); t.setAttribute("text-anchor", anchor); t.textContent = text;
+  svg.appendChild(t);
+}
+// End symbols at point (x,y); (dx,dy) is the unit direction pointing INTO the table.
+function many(x, y, dx, dy) { const px = -dy, py = dx, L = 10, W = 6; path(`M${x - dx * L} ${y - dy * L} L${x + px * W} ${y + py * W} M${x - dx * L} ${y - dy * L} L${x - px * W} ${y - py * W} M${x - dx * L} ${y - dy * L} L${x} ${y}`); }
+function one(x, y, dx, dy) { const px = -dy, py = dx, o = 7; path(`M${x - dx * o + px * 6} ${y - dy * o + py * 6} L${x - dx * o - px * 6} ${y - dy * o - py * 6}`); }
+
+const U = box("users");
+const uid = rowY("users", "id");
+let leftSlot = 0, rightSlot = 0;
+
+// Side tables: child FK row ← orthogonal route → users edge.
+function side(child, col, dir, startY, chanOffset, oneToOne) {
+  const b = box(child), y = rowY(child, col);
+  if (dir === "left") {
+    const x0 = U.l, x1 = b.r, cx = (x0 + x1) / 2 + chanOffset;
+    path(`M${x0} ${startY} H${cx} V${y} H${x1}`);
+    one(x0, startY, 1, 0);
+    (oneToOne ? one : many)(x1, y, -1, 0);
+  } else {
+    const x0 = U.r, x1 = b.l, cx = (x0 + x1) / 2 + chanOffset;
+    path(`M${x0} ${startY} H${cx} V${y} H${x1}`);
+    one(x0, startY, -1, 0);
+    (oneToOne ? one : many)(x1, y, 1, 0);
+  }
+}
+// users.tenant_id → tenants.id (many users per tenant)
+{
+  const b = box("tenants"), yT = rowY("tenants", "id"), yU = rowY("users", "tenant_id");
+  const cx = (U.l + b.r) / 2 - 24;
+  path(`M${U.l} ${yU} H${cx} V${yT} H${b.r}`); many(U.l, yU, 1, 0); one(b.r, yT, -1, 0);
+}
+const sp = (i) => uid + 30 + i * 34; // spread start points along the users edge
+side("auth_sessions", "user_id", "left", sp(0), 0);
+side("consents", "user_id", "left", sp(2), 12);
+side("care_team_links", "patient_id", "left", sp(4), 24);
+side("care_team_links", "member_id", "left", sp(5), 36);
+{ const b = box("care_team_links"); label(b.r + 8, rowY("care_team_links", "patient_id") - 6, "patient"); label(b.r + 8, rowY("care_team_links", "member_id") + 15, "clinician / caregiver"); }
+side("profiles", "user_id", "right", sp(0), -12, true);
+side("allergies", "user_id", "right", sp(3), 0);
+side("health_conditions", "user_id", "right", sp(5), 12);
+
+// Bus: users bottom → band above the bottom row → drops to each activity/safety table (and up to care_constraints).
+const drops = ["meal_plans", "log_entries", "meal_feedback", "reminders", "progress_exports", "safety_events"];
+const firstBottom = Math.min(...drops.map((n) => box(n).t));
+const band = firstBottom - 48;
+const trunkX = U.cx;
+path(`M${trunkX} ${U.b} V${band}`); one(trunkX, U.b, 0, -1);
+const xs = drops.map((n) => box(n).r - 46);
+const cc = box("care_constraints"), ccY = rowY("care_constraints", "user_id");
+const ccX = cc.l - 30;
+path(`M${Math.min(...xs, trunkX)} ${band} H${Math.max(...xs, ccX)}`);
+drops.forEach((n, i) => { const b = box(n); path(`M${xs[i]} ${band} V${b.t}`); many(xs[i], b.t, 0, 1); });
+path(`M${ccX} ${band} V${ccY} H${cc.l}`); many(cc.l, ccY, 1, 0);
+label(trunkX + 8, band - 8, "users.id — 1 : N (on delete cascade)");
+
+// Logical references (dashed)
+{ // log_entries.plan_id → meal_plans.id
+  const a = box("log_entries"), m = box("meal_plans"), y1 = rowY("log_entries", "plan_id"), y2 = rowY("meal_plans", "id");
+  const cx = (a.l + m.r) / 2;
+  path(`M${a.l} ${y1} H${cx} V${y2} H${m.r}`, true);
+}
+{ // recipes.ingredients → food_items.id (JSON list)
+  const r = box("recipes"), f = box("food_items"), y1 = rowY("recipes", "ingredients"), y2 = rowY("food_items", "id");
+  path(`M${r.r} ${y1} H${r.r + 22} V${y2} H${f.r}`, true);
+  label(r.r + 28, (y1 + y2) / 2, "ingredients[]");
+}
+{ // catalog_revisions.entity_id → food_items / recipes
+  const c = box("catalog_revisions"), y = rowY("catalog_revisions", "entity_id");
+  const r = box("recipes"), f = box("food_items");
+  path(`M${c.l} ${y} H${c.l - 22} V${rowY("recipes", "id")} H${r.l}`, true);
+  path(`M${c.l - 22} ${y} H${c.l - 40} V${rowY("food_items", "id")} H${f.l}`, true);
+  label(c.l - 46, y + 16, "snapshot per version", "end");
+}
+</script>
+</body>
+</html>

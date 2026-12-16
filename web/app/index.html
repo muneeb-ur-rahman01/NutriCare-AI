@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>NutriCare AI</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f7a57'/><path d='M10 21c0-6 5-10 12-11-1 7-5 12-11 12' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- ============ Sign in / Register ============ -->
+<div id="auth-shell" class="auth-shell" hidden>
+  <aside class="auth-brand">
+    <a class="logo" href="/" style="color:inherit;text-decoration:none"><span class="logo-mark" aria-hidden="true"></span>NutriCare <b>AI</b></a>
+    <h1>Everyday meals that fit your life and your care plan.</h1>
+    <ul class="auth-points">
+      <li><strong>Home-style weekly plans</strong><span>Roti, dal, sabzi and more, built around your tastes, budget and kitchen.</span></li>
+      <li><strong>Safety first</strong><span>Allergies and your clinician's limits are always respected, before anything is suggested.</span></li>
+      <li><strong>Gentle progress</strong><span>Log meals in your own words and see how your week is going, without judgement.</span></li>
+    </ul>
+    <p class="auth-foot">General nutrition support only. NutriCare AI doesn't diagnose or treat disease or replace your clinician.</p>
+  </aside>
+  <main class="auth-main">
+    <div class="auth-top">
+      <a href="/" class="back-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to home</a>
+      <nav class="auth-links" aria-label="Site"><a href="/features">Features</a><a href="/about">About us</a></nav>
+      <span id="auth-switch" class="auth-switch"></span>
+    </div>
+    <div id="auth-card" class="auth-card"></div>
+  </main>
+</div>
+
+<!-- ============ Application ============ -->
+<div id="app-shell" class="app-shell" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><span class="logo-mark" aria-hidden="true"></span>NutriCare <b>AI</b></div>
+    <nav id="side-nav" aria-label="Main"></nav>
+    <div class="side-user">
+      <div class="avatar" id="avatar" aria-hidden="true"></div>
+      <div class="side-user-text"><strong id="side-name"></strong><span id="side-role"></span></div>
+      <button class="icon-btn" id="btn-logout" title="Sign out" aria-label="Sign out">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg>
+      </button>
+    </div>
+  </aside>
+  <div class="main-col">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="btn-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div>
+        <h1 id="page-title">Dashboard</h1>
+        <p id="page-sub" class="muted"></p>
+      </div>
+      <div id="top-actions" class="top-actions"></div>
+    </header>
+    <div id="safety" class="safety" hidden role="alert"></div>
+    <main id="content" class="content"></main>
+    <footer class="app-foot muted">NutriCare AI offers general nutrition support and does not diagnose or treat disease. In an emergency, contact your local emergency services.</footer>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

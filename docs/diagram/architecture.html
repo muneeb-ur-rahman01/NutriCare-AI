@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NutriCare AI — System Architecture</title>
+<style>
+  :root {
+    --ink: #14201a; --ink-2: #46564c; --muted: #6d7b72; --line: #d5dfd8; --bg: #ffffff;
+    --brand: #1f7a57; --brand-soft: #e6f2ec;
+    --client: #eef3fb; --client-b: #9db6dd; --client-i: #284a7c;
+    --edge: #f3f1fb; --edge-b: #b3a8dc; --edge-i: #4b3c8c;
+    --api: #e8f4ee; --api-b: #8fc4aa; --api-i: #17603f;
+    --svc: #fbf5e8; --svc-b: #dfc58a; --svc-i: #7a5600;
+    --safe: #fdeeec; --safe-b: #e6a49c; --safe-i: #a12c20;
+    --data: #eef1f4; --data-b: #a9b5c1; --data-i: #36485a;
+    --ext: #ffffff; --ext-b: #b8c2bb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 "Segoe UI", Inter, system-ui, sans-serif; }
+  .page { width: 1800px; padding: 40px 48px 36px; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 26px; }
+  h1 { margin: 0; font-size: 30px; letter-spacing: -.02em; }
+  h1 b { color: var(--brand); }
+  header p { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; }
+  .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--ink-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid; display: inline-block; }
+
+  .layout { display: grid; grid-template-columns: 1fr 380px; gap: 28px; }
+  .stack { display: grid; gap: 0; }
+  .layer { border: 1.5px solid; border-radius: 16px; padding: 14px 16px 16px; position: relative; }
+  .layer > h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .09em; display: flex; align-items: center; gap: 10px; }
+  .layer > h2 small { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted); font-size: 12.5px; }
+  .row { display: grid; gap: 12px; }
+  .box { background: #fff; border: 1.2px solid var(--line); border-radius: 11px; padding: 9px 12px; }
+  .box h3 { margin: 0 0 3px; font-size: 14.5px; }
+  .box p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+  .box code, .side code { font: 11.5px Consolas, "Cascadia Code", monospace; color: var(--muted); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin-left: 4px; vertical-align: 1px; }
+
+  .clients { background: var(--client); border-color: var(--client-b); } .clients > h2 { color: var(--client-i); }
+  .edge { background: var(--edge); border-color: var(--edge-b); } .edge > h2 { color: var(--edge-i); }
+  .api { background: var(--api); border-color: var(--api-b); } .api > h2 { color: var(--api-i); }
+  .svc { background: var(--svc); border-color: var(--svc-b); } .svc > h2 { color: var(--svc-i); }
+  .data { background: var(--data); border-color: var(--data-b); } .data > h2 { color: var(--data-i); }
+
+  .group { border: 1.2px dashed var(--svc-b); border-radius: 12px; padding: 10px; background: rgba(255,255,255,.45); }
+  .group > h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--svc-i); }
+  .group.safety { border-color: var(--safe-b); background: var(--safe); }
+  .group.safety > h4 { color: var(--safe-i); }
+  .group .row { gap: 8px; }
+
+  .arrow { height: 34px; display: flex; justify-content: center; align-items: center; gap: 220px; }
+  .arrow div { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); font-weight: 600; }
+  .arrow svg { width: 16px; height: 30px; }
+
+  .side { display: grid; gap: 18px; align-content: start; }
+  .panel { border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .panel h2 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: .09em; color: var(--brand); }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+  .flow li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; position: relative; padding-bottom: 12px; }
+  .flow li::before { counter-increment: s; content: counter(s); width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; z-index: 1; }
+  .flow li:not(:last-child)::after { content: ""; position: absolute; left: 12.5px; top: 26px; bottom: 0; width: 1.5px; background: var(--line); }
+  .flow li.stop::before { background: #b42318; }
+  .flow strong { font-size: 13.5px; display: block; }
+  .flow span { font-size: 12.3px; color: var(--ink-2); }
+  .ext { border-style: dashed; border-color: var(--ext-b); }
+  .ext .box { border-style: dashed; }
+  .roles { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .roles th, .roles td { padding: 4px 4px; border-bottom: 1px solid var(--line); text-align: center; }
+  .roles th:first-child, .roles td:first-child { text-align: left; }
+  .roles th { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .roles td.y { color: var(--brand); font-weight: 800; }
+  footer { margin-top: 20px; display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>NutriCare <b>AI</b> — System Architecture</h1>
+      <p>Deterministic nutrition, constraint and safety services surround an optional LLM that only explains already-validated plans.</p>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--client);border-color:var(--client-b)"></i>Clients</span>
+      <span><i style="background:var(--edge);border-color:var(--edge-b)"></i>Cross-cutting</span>
+      <span><i style="background:var(--api);border-color:var(--api-b)"></i>API routers</span>
+      <span><i style="background:var(--svc);border-color:var(--svc-b)"></i>Domain services</span>
+      <span><i style="background:var(--safe);border-color:var(--safe-b)"></i>Safety-critical</span>
+      <span><i style="background:var(--data);border-color:var(--data-b)"></i>Data</span>
+      <span><i style="border-style:dashed;border-color:var(--ext-b)"></i>Optional</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="stack">
+      <!-- Clients -->
+      <section class="layer clients">
+        <h2>Clients <small>same origin, HTTPS in production</small></h2>
+        <div class="row" style="grid-template-columns:repeat(4,1fr)">
+          <div class="box"><h3>Public website</h3><p>Home · Features · About us<br><code>web/site/</code> → <code>/</code>, <code>/features</code>, <code>/about</code></p></div>
+          <div class="box"><h3>Web application (SPA)</h3><p>Register · Sign in · role-based workspace, nav built from permissions<br><code>web/app/</code> → <code>/app</code></p></div>
+          <div class="box"><h3>Staff &amp; integrations</h3><p>Interactive API console and API-token clients<br><code>/docs</code> · <code>Bearer nc_…</code></p></div>
+          <div class="box"><h3>Users</h3><p>Patient · Caregiver · Clinician · Catalog curator · Administrator</p></div>
+        </div>
+      </section>
+
+      <div class="arrow"><div><svg viewBox="0 0 16 30"><path d="M8 0v26M2 20l6 7 6-7" fill="none" stroke="#6d7b72" stroke-width="2"/></svg>JSON over HTTP · <code>Authorization: Bearer ncs_… / nc_…</code></div></div>
+
+      <!-- Cross-cutting -->
+      <section class="layer edge">
+        <h2>FastAPI application <small><code>nutricare/main.py</code> · <code>api/deps.py</code> — runs on every request</small></h2>
+        <div class="row" style="grid-template-columns:repeat(4,1fr)">
+          <div class="box"><h3>Audit &amp; security middleware</h3><p>Records every API call (<code>api_request</code>) and every denial (<code>forbidden</code>) with actor, route, status, IP. Sets security headers.</p></div>
+          <div class="box"><h3>Authentication</h3><p>PBKDF2-SHA256 passwords · 14-day sessions · staff API tokens · lockout after 5 failures</p><p><code>services/auth.py</code></p></div>
+          <div class="box"><h3>Authorization (RBAC)</h3><p><code>require_permission()</code> on every route; 12 permissions, 5 roles</p><p><code>services/rbac.py</code></p></div>
+          <div class="box"><h3>Consent &amp; data-scope gates</h3><p>Per-scope consent · care-team link checks · tenant isolation</p></div>
+        </div>
+      </section>
+
+      <div class="arrow"><div><svg viewBox="0 0 16 30"><path d="M8 0v26M2 20l6 7 6-7" fill="none" stroke="#6d7b72" stroke-width="2"/></svg>authenticated, authorised calls</div></div>
+
+      <!-- Routers -->
+      <section class="layer api">
+        <h2>API routers <small><code>nutricare/api/</code></small></h2>
+        <div class="row" style="grid-template-columns:repeat(6,1fr)">
+          <div class="box"><h3>routes_auth</h3><p>register · login · logout · change password · sessions · RBAC matrix</p></div>
+          <div class="box"><h3>routes_me</h3><p>onboarding · consent · profile · allergies · conditions · care team · export / delete</p></div>
+          <div class="box"><h3>routes_plans</h3><p>generate · swap · shopping list · meal feedback</p></div>
+          <div class="box"><h3>routes_logs</h3><p>meal &amp; habit logs · progress · reminders · progress export</p></div>
+          <div class="box"><h3>routes_care</h3><p>education Q&amp;A · clinician console · caregiver planning</p></div>
+          <div class="box"><h3>routes_admin</h3><p>catalog curation (four-eyes) · users · audit · overview · retention</p></div>
+        </div>
+      </section>
+
+      <div class="arrow"><div><svg viewBox="0 0 16 30"><path d="M8 0v26M2 20l6 7 6-7" fill="none" stroke="#6d7b72" stroke-width="2"/></svg>plain Python calls (services have no web dependencies)</div></div>
+
+      <!-- Services -->
+      <section class="layer svc">
+        <h2>Domain services <small><code>nutricare/services/</code></small></h2>
+        <div class="row" style="grid-template-columns:1.25fr 1fr 1fr 1fr">
+          <div class="group safety">
+            <h4>Safety core (deterministic)</h4>
+            <div class="row">
+              <div class="box"><h3>safety.py</h3><p>Screens all free text first: red-flag symptoms, eating-disorder cues, medication changes, allergy conflicts. Versioned rules → SafetyEvent + fixed response.</p></div>
+              <div class="box"><h3>constraints.py</h3><p><code>build_policy</code>: hard limits + targets with provenance. <code>validate_plan</code>: independent re-check; failure blocks the plan.</p></div>
+            </div>
+          </div>
+          <div class="group">
+            <h4>Planning</h4>
+            <div class="row">
+              <div class="box"><h3>recommender.py</h3><p>Hard filter → rank → per-day exhaustive solve with portion factors</p></div>
+              <div class="box"><h3>shopping.py</h3><p>Grouped list, local names, cost</p></div>
+              <div class="box"><h3>nutrition.py · catalog.py</h3><p>Nutrient maths, allergen vocabulary, cached catalog snapshot</p></div>
+            </div>
+          </div>
+          <div class="group">
+            <h4>Tracking</h4>
+            <div class="row">
+              <div class="box"><h3>food_logging.py</h3><p>Free-text parsing with confidence; corrections</p></div>
+              <div class="box"><h3>progress.py</h3><p>Trends, adherence, gentle nudges, missing-data markers</p></div>
+            </div>
+          </div>
+          <div class="group">
+            <h4>Knowledge &amp; platform</h4>
+            <div class="row">
+              <div class="box"><h3>rag.py</h3><p>BM25 over approved articles; citations; refuses off-topic</p></div>
+              <div class="box"><h3>llm.py</h3><p>Explain-only · output guard · template fallback</p></div>
+              <div class="box"><h3>privacy.py · auth.py · rbac.py</h3><p>Audit writer, export, deletion, retention; passwords, sessions; permission catalog</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow"><div><svg viewBox="0 0 16 30"><path d="M8 0v26M2 20l6 7 6-7" fill="none" stroke="#6d7b72" stroke-width="2"/></svg>SQLAlchemy 2 ORM</div><div><svg viewBox="0 0 16 30"><path d="M8 0v26M2 20l6 7 6-7" fill="none" stroke="#6d7b72" stroke-width="2"/></svg>read at start-up</div></div>
+
+      <!-- Data -->
+      <section class="layer data">
+        <h2>Data</h2>
+        <div class="row" style="grid-template-columns:2.2fr 1fr 1fr 1fr">
+          <div class="box"><h3>Relational database <span class="tag" style="background:#dfe6ee;color:var(--data-i)">SQLite dev · PostgreSQL prod</span></h3>
+            <p>Identity: Tenant · User · AuthSession · Consent · CareTeamLink &nbsp;|&nbsp; Health: Profile · Allergy · HealthCondition · CareConstraint (versioned)<br>
+               Activity: MealPlan · MealFeedback · LogEntry (meals &amp; habits) · Reminder · ProgressExport · SafetyEvent &nbsp;|&nbsp; Catalog: FoodItem · Recipe · CatalogRevision &nbsp;|&nbsp; AuditLog</p></div>
+          <div class="box"><h3>Curated catalog</h3><p>Foods &amp; recipes with nutrient sources and Urdu names<br><code>data/catalog/*.json</code></p></div>
+          <div class="box"><h3>Education library</h3><p>Reviewed articles for grounded answers<br><code>data/education/*.md</code></p></div>
+          <div class="box"><h3>Prompt templates</h3><p>Versioned LLM prompts<br><code>nutricare/prompts/*.txt</code></p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Side panels -->
+    <aside class="side">
+      <section class="panel">
+        <h2>Plan generation flow</h2>
+        <ol class="flow">
+          <li><div><strong>Authenticate &amp; authorise</strong><span>Session or token → <code>self:manage</code> (or <code>patients:meal_planning</code> + care-team link)</span></div></li>
+          <li><div><strong>Consent gate</strong><span><code>profile_processing</code>; health data only with <code>health_context</code></span></div></li>
+          <li><div><strong>Build policy</strong><span>Allergies, conditions, clinician limits → hard constraints + targets</span></div></li>
+          <li><div><strong>Filter, rank, solve</strong><span>Unsafe recipes removed before scoring; best safe day combinations chosen</span></div></li>
+          <li class="stop"><div><strong>Independent validation</strong><span>Re-check from catalog. Any violation blocks the plan and raises a critical event</span></div></li>
+          <li><div><strong>Explain</strong><span>LLM or template writes the rationale; output guard filters it</span></div></li>
+          <li><div><strong>Store &amp; record</strong><span>Plan saved with engine, catalog and prompt versions; audit entry written</span></div></li>
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h2>Roles → permissions</h2>
+        <table class="roles">
+          <thead><tr><th>Permission</th><th>Pat.</th><th>Care.</th><th>Clin.</th><th>Cur.</th><th>Adm.</th></tr></thead>
+          <tbody>
+            <tr><td>self:manage</td><td class="y">✓</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>patients:meal_planning</td><td></td><td class="y">✓</td><td></td><td></td><td></td></tr>
+            <tr><td>patients:clinical · safety:review</td><td></td><td></td><td class="y">✓</td><td></td><td></td></tr>
+            <tr><td>catalog:read · education:read</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>catalog:write</td><td></td><td></td><td></td><td class="y">✓</td><td></td></tr>
+            <tr><td>catalog:approve</td><td></td><td></td><td></td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>users · audit · metrics · retention</td><td></td><td></td><td></td><td></td><td class="y">✓</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel ext">
+        <h2>Optional external services</h2>
+        <div class="row">
+          <div class="box"><h3>LLM server (OpenAI-compatible)</h3><p>vLLM / Triton hosting an open model. Used only for wording; disabled → templates.</p></div>
+          <div class="box"><h3>Vector search</h3><p>Qdrant + BGE-M3 embeddings as an alternative to built-in BM25.</p></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    <span>Release gate: <code>python -m nutricare.evaluation.constraint_benchmark</code> — any constraint violation fails the build.</span>
+    <span>NutriCare AI · general nutrition support, not a medical device</span>
+  </footer>
+</div>
+</body>
+</html>

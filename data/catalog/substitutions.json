@@ -1,0 +1,21 @@
+{
+  "notice": "Ingredient-level swaps the engine may suggest. A swap is only shown if the replacement itself passes every hard constraint for the user.",
+  "swaps": [
+    {"from": "basmati_rice_cooked", "to": "brown_rice_cooked", "reason": "More fiber; similar taste in pulao and curries."},
+    {"from": "ghee", "to": "vegetable_oil", "reason": "Dairy-free option with less saturated fat."},
+    {"from": "beef_lean_cooked", "to": "chicken_breast_cooked", "reason": "Leaner protein; works in qeema."},
+    {"from": "goat_meat_cooked", "to": "chicken_breast_cooked", "reason": "Lower cost, quicker to cook."},
+    {"from": "paneer", "to": "chickpeas_cooked", "reason": "Dairy-free protein with more fiber."},
+    {"from": "yogurt_plain", "to": "cucumber", "reason": "Dairy-free side; a fresh kachumber salad instead of raita."},
+    {"from": "shrimp_cooked", "to": "fish_white_cooked", "reason": "For those who avoid shellfish but eat fish."},
+    {"from": "fish_white_cooked", "to": "chicken_breast_cooked", "reason": "Fish-free protein."},
+    {"from": "egg", "to": "gram_flour", "reason": "Egg-free: besan batter works for omelette-style chilla."},
+    {"from": "wheat_chapati", "to": "brown_rice_cooked", "reason": "Gluten-free starch option."},
+    {"from": "semolina", "to": "moong_dal_cooked", "reason": "Gluten-free: moong dal chilla instead of suji."},
+    {"from": "almonds", "to": "sesame_seeds", "reason": "Nut-free crunch (only if sesame is tolerated)."},
+    {"from": "peanuts_roasted", "to": "chickpeas_cooked", "reason": "Peanut-free: roasted chana."},
+    {"from": "milk_whole", "to": "banana", "reason": "Dairy-free: cook oats in water and add more fruit."},
+    {"from": "sugar", "to": "dates", "reason": "Fruit sweetness instead of added sugar."},
+    {"from": "potato_boiled", "to": "cauliflower_cooked", "reason": "Lower-carbohydrate vegetable."}
+  ]
+}

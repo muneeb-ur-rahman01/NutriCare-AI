@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Features — NutriCare AI</title>
+  <meta name="description" content="Meal planning, tracking, clinician controls, safety escalation, cited education and role-based access in NutriCare AI.">
+  <link rel="stylesheet" href="/site/site.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>NutriCare <b>AI</b></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/features" aria-current="page">Features</a></li>
+      <li><a href="/about">About us</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="signin" href="/app/#/login">Sign in</a>
+      <a class="btn btn-primary" href="/app/#/register">Create free account</a>
+    </div>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <header class="page-hero wrap">
+    <div>
+      <span class="eyebrow">Features</span>
+      <h1>Everything you need to eat well with a health condition.</h1>
+      <p class="lead">A planning engine with hard safety constraints, tools for daily tracking, and controls for the clinicians and families who support you.</p>
+    </div>
+    <div class="side">
+      <div class="stat-line">
+        <div><strong>5</strong><span>Roles with explicit permissions</span></div>
+        <div><strong>7-day</strong><span>Plans with swaps and shopping</span></div>
+        <div><strong>100%</strong><span>Of plans re-checked before display</span></div>
+      </div>
+      <p class="muted" style="font-size:.85rem">Counts describe how the product works, not usage statistics.</p>
+    </div>
+  </header>
+
+  <section class="wrap">
+    <div class="features-layout">
+      <nav class="toc" aria-label="On this page">
+        <small>On this page</small>
+        <a href="#planning">Meal planning</a>
+        <a href="#tracking">Tracking &amp; progress</a>
+        <a href="#clinicians">For clinicians</a>
+        <a href="#caregivers">For caregivers</a>
+        <a href="#safety">Safety layer</a>
+        <a href="#education">Education</a>
+        <a href="#security">Security &amp; access</a>
+        <a href="#roles">Roles &amp; permissions</a>
+      </nav>
+
+      <div>
+        <article class="feature-block" id="planning">
+          <div>
+            <span class="eyebrow">Meal planning</span>
+            <h2>Plans built around every limit you have.</h2>
+            <p class="lead">The planner filters the catalog by your hard constraints first, then searches for the best combination of meals for each day, adjusting portions to stay within daily targets.</p>
+          </div>
+          <div class="points">
+            <div class="point"><h4>Hard constraints first</h4><p>Allergens (including "may contain"), excluded foods and clinician limits remove meals before scoring.</p></div>
+            <div class="point"><h4>Cultural &amp; religious fit</h4><p>Halal, no-pork, no-beef, vegetarian and vegan options, liked cuisines and Urdu food names.</p></div>
+            <div class="point"><h4>Budget &amp; kitchen</h4><p>Daily budget, available equipment and maximum preparation time shape every plan.</p></div>
+            <div class="point"><h4>Swaps &amp; shopping list</h4><p>Swap any meal for a safe alternative and get a shopping list grouped by category.</p></div>
+          </div>
+        </article>
+
+        <article class="feature-block" id="tracking">
+          <div>
+            <span class="eyebrow">Tracking &amp; progress</span>
+            <h2>Log meals the way you'd describe them.</h2>
+            <p class="lead">Free-text logging matches what you type to catalog foods and asks you to confirm. Progress compares intake to your targets over time.</p>
+          </div>
+          <div class="points">
+            <div class="point"><h4>Natural-language logging</h4><p>"2 roti, masoor dal and a cup of chai" becomes structured items you can correct.</p></div>
+            <div class="point"><h4>Mark planned meals eaten</h4><p>One tap logs a meal from your plan with its exact nutrients.</p></div>
+            <div class="point"><h4>Habits &amp; reminders</h4><p>Water, vegetables, mindful meals and activity, with reminders you schedule.</p></div>
+            <div class="point"><h4>Gentle nudges</h4><p>Supportive, non-judgmental suggestions. Calorie numbers can be hidden entirely.</p></div>
+          </div>
+        </article>
+
+        <article class="feature-block" id="clinicians">
+          <div>
+            <span class="eyebrow">For clinicians</span>
+            <h2>Set limits, review plans, resolve flags.</h2>
+            <p class="lead">Clinicians work only with patients who have linked them and consented to sharing. Every action is recorded.</p>
+          </div>
+          <div class="points">
+            <div class="point"><h4>Constraint authoring</h4><p>Per-meal and per-day nutrient limits, calorie ranges and exclusions with a rationale.</p></div>
+            <div class="point"><h4>Care-plan import review</h4><p>Imported limits stay pending until a clinician approves, modifies or rejects them.</p></div>
+            <div class="point"><h4>Safety queue</h4><p>Open safety events across linked patients, sorted by severity, resolved with a note.</p></div>
+            <div class="point"><h4>Patient summaries</h4><p>Adherence and average intake against limits, computed from logs.</p></div>
+          </div>
+        </article>
+
+        <article class="feature-block" id="caregivers">
+          <div>
+            <span class="eyebrow">For caregivers</span>
+            <h2>Help with meals, not medical decisions.</h2>
+            <p class="lead">Family members or carers linked by the patient can plan meals and shop for them. They cannot change clinical limits.</p>
+          </div>
+          <div class="points">
+            <div class="point"><h4>Generate plans</h4><p>Create the week's plan for a linked patient using the patient's own constraints.</p></div>
+            <div class="point"><h4>Shared shopping list</h4><p>See exactly what to buy for the plan.</p></div>
+            <div class="point"><h4>Consent-scoped</h4><p>Access ends as soon as the patient removes the link or withdraws consent.</p></div>
+            <div class="point"><h4>No clinical edits</h4><p>Limits and safety events remain with the clinical team.</p></div>
+          </div>
+        </article>
+
+        <article class="feature-block" id="safety">
+          <div>
+            <span class="eyebrow">Safety layer</span>
+            <h2>Deterministic checks around an optional language model.</h2>
+            <p class="lead">Rule-based screening runs on every question and log. If a model is used to explain a plan, its output is checked and replaced with a safe template when it fails.</p>
+          </div>
+          <div class="points">
+            <div class="point"><h4>Red-flag detection</h4><p>Chest pain, severe hypoglycemia, disordered-eating signals and more trigger clear escalation guidance.</p></div>
+            <div class="point"><h4>Independent re-validation</h4><p>Each plan is checked again by a separate validator before it is shown.</p></div>
+            <div class="point"><h4>Output guard</h4><p>Blocks dosing advice, diagnoses and claims outside the approved scope.</p></div>
+            <div class="point"><h4>Versioned rules</h4><p>Every safety event records the rule-set version that raised it.</p></div>
+          </div>
+        </article>
+
+        <article class="feature-block" id="education">
+          <div>
+            <span class="eyebrow">Education</span>
+            <h2>Answers grounded in reviewed material.</h2>
+            <p class="lead">Questions are answered from a curated library of education articles. If nothing relevant is found, NutriCare says so instead of guessing.</p>
+          </div>
+          <div class="points">
+            <div class="point"><h4>Citations</h4><p>Each answer lists the articles it used.</p></div>
+            <div class="point"><h4>Topic library</h4><p>Carbohydrates and type 2 diabetes, sodium, fiber, food allergy, hydration, Ramadan fasting and the balanced plate.</p></div>
+            <div class="point"><h4>Curated catalog</h4><p>Foods and recipes are versioned; changes need a second curator's approval.</p></div>
+            <div class="point"><h4>Sources recorded</h4><p>Nutrient values keep a reference to their data source.</p></div>
+          </div>
+        </article>
+
+        <article class="feature-block" id="security">
+          <div>
+            <span class="eyebrow">Security &amp; access</span>
+            <h2>Authentication, authorization and a full audit trail.</h2>
+            <p class="lead">Every request is authenticated, checked against the caller's role permissions, and, for patient data, the care-team link and consent.</p>
+          </div>
+          <div class="points">
+            <div class="point"><h4>Secure sign-in</h4><p>Salted PBKDF2 password hashing, expiring sessions, and lockout after repeated failed attempts.</p></div>
+            <div class="point"><h4>Session control</h4><p>Change your password or sign out of every device; other sessions end immediately.</p></div>
+            <div class="point"><h4>Least privilege</h4><p>Self-registration creates patient accounts only. Staff accounts are issued by administrators.</p></div>
+            <div class="point"><h4>Audit log</h4><p>Sign-ins, failures, data access, denied requests and administrative changes are all recorded.</p></div>
+          </div>
+        </article>
+
+        <article class="feature-block" id="roles" style="grid-template-columns:1fr;border-bottom:0">
+          <div>
+            <span class="eyebrow">Roles &amp; permissions</span>
+            <h2>Who can do what.</h2>
+            <p class="lead" style="max-width:70ch">This table is generated from the same permission catalog the server enforces. Access to a specific patient also requires that patient's link and consent.</p>
+          </div>
+          <div class="matrix-wrap" id="rbac-matrix"><p class="muted" style="padding:1rem">Loading permissions…</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="cta-band">
+      <div>
+        <h2>Ready to build your first plan?</h2>
+        <p>Create a free account, then sign in to complete your profile.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-light" href="/app/#/register">Create account</a>
+        <a class="btn btn-ghost-light" href="/app/#/login">Sign in</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>NutriCare <b>AI</b></a>
+        <p>General nutrition support and education. Not a substitute for medical advice, diagnosis or treatment. In an emergency, contact local emergency services.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/features">Features</a></li><li><a href="/features#security">Security &amp; access</a></li><li><a href="/features#roles">Roles &amp; permissions</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/about">About us</a></li><li><a href="/about#principles">Our principles</a></li><li><a href="/about#roadmap">Roadmap</a></li></ul></div>
+      <div><h4>Account</h4><ul><li><a href="/app/#/login">Sign in</a></li><li><a href="/app/#/register">Create account</a></li><li><a href="/docs">API reference</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="year"></span> NutriCare AI</span><span>Your data is processed only with your consent.</span></div>
+  </div>
+</footer>
+<script src="/site/site.js"></script>
+</body>
+</html>
